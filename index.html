@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>German A1 Proficiency Checker</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🇩🇪 German A1 Proficiency Checker</h1>
+            <p class="subtitle">Learn German by translating simple passages</p>
+        </header>
+
+        <!-- Progress Stats -->
+        <div class="stats-card">
+            <h2>📊 Your Progress</h2>
+            <div class="stats-grid">
+                <div class="stat">
+                    <span class="stat-label">Level</span>
+                    <span class="stat-value" id="level">A1.1</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Vocabulary</span>
+                    <span class="stat-value" id="vocab">0 words</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Attempts</span>
+                    <span class="stat-value" id="attempts">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Success Rate</span>
+                    <span class="stat-value" id="successRate">0%</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div id="welcomeScreen" class="content-card">
+            <div class="welcome-content">
+                <h2>Welcome! 👋</h2>
+                <p>Ready to practice your German? You'll be shown simple German passages to translate into English.</p>
+                <p class="tip">💡 <strong>Tip:</strong> Don't worry about being perfect! The system accepts synonyms and variations.</p>
+                <button class="btn btn-primary" onclick="startPractice()">Start Practice</button>
+                <button class="btn btn-secondary" onclick="showStats()">View Detailed Stats</button>
+                <button class="btn btn-danger" onclick="resetProgress()">Reset Progress</button>
+            </div>
+        </div>
+
+        <!-- Practice Screen -->
+        <div id="practiceScreen" class="content-card hidden">
+            <h2>📖 Practice Session</h2>
+            <div class="german-text" id="germanText">Loading...</div>
+
+            <div class="translation-input">
+                <label for="userTranslation">Your English Translation:</label>
+                <textarea
+                    id="userTranslation"
+                    placeholder="Type your translation here..."
+                    rows="4"
+                ></textarea>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-primary" onclick="submitTranslation()">Submit Translation</button>
+                <button class="btn btn-secondary" onclick="skipQuestion()">Skip</button>
+                <button class="btn btn-outline" onclick="backToHome()">Back to Menu</button>
+            </div>
+
+            <!-- Feedback Area -->
+            <div id="feedback" class="feedback hidden"></div>
+            <div id="reference" class="reference hidden"></div>
+        </div>
+
+        <!-- Stats Screen -->
+        <div id="statsScreen" class="content-card hidden">
+            <h2>📈 Detailed Statistics</h2>
+            <div id="detailedStats"></div>
+            <button class="btn btn-outline" onclick="backToHome()">Back to Menu</button>
+        </div>
+    </div>
+
+    <script src="vocabulary.js"></script>
+    <script src="passageGenerator.js"></script>
+    <script src="translationChecker.js"></script>
+    <script src="progressTracker.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
